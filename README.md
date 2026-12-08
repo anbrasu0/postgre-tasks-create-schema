@@ -1,44 +1,35 @@
--- TASK 3: CREATE A COLLEGE SCHEMA
+#Task 3: Create a College Schema
 
--- Create schema
-CREATE SCHEMA IF NOT EXISTS college;
+## Objective
+To create a college schema in PostgreSQL with three related tables.
 
--- Create students table
-CREATE TABLE college.students (
-    student_id INT PRIMARY KEY,
-    student_name VARCHAR(100) NOT NULL,
-    email VARCHAR(100) UNIQUE NOT NULL,
-    age INT CHECK (age >= 16)
-);
+## Schema Created
+college
 
--- Create courses table
-CREATE TABLE college.courses (
-    course_id INT PRIMARY KEY,
-    course_name VARCHAR(100) NOT NULL,
-    credits INT CHECK (credits > 0)
-);
+## Tables Created
+1. students
+2. courses
+3. enrollments
 
--- Create enrollments table
-CREATE TABLE college.enrollments (
-    enrollment_id INT PRIMARY KEY,
-    student_id INT NOT NULL,
-    course_id INT NOT NULL,
-    enrollment_date DATE DEFAULT CURRENT_DATE,
+## Concepts Learned
+- PostgreSQL schemas
+- Data types
+- Primary keys
+- Foreign keys
+- NOT NULL constraints
+- UNIQUE constraints
+- CHECK constraints
+- DEFAULT constraints
 
-    FOREIGN KEY (student_id)
-        REFERENCES college.students(student_id),
+## Practical Implementation
+- Created a college schema.
+- Created three tables inside the schema.
+- Established relationships using foreign keys.
+- Applied appropriate constraints.
+- Verified the created tables.
 
-    FOREIGN KEY (course_id)
-        REFERENCES college.courses(course_id),
-
-    UNIQUE (student_id, course_id)
-);
-
--- Display created tables
-SELECT table_schema, table_name
-FROM information_schema.tables
-WHERE table_schema = 'college'
-ORDER BY table_name;
+## Result
+Successfully created a college schema with three related tables using PostgreSQL.
 
 
 
